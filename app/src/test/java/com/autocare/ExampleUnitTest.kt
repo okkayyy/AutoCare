@@ -1,4 +1,4 @@
-package com.autocare
+package pl.merito.storchylo.autocare
 
 import org.junit.Test
 

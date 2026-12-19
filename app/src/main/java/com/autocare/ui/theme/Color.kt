@@ -1,4 +1,4 @@
-package com.autocare.ui.theme
+package pl.merito.storchylo.autocare.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

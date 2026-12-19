@@ -4,13 +4,13 @@ plugins {
 }
 
 android {
-    namespace = "com.autocare"
+    namespace = "pl.merito.storchylo.autocare"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.autocare"
+        applicationId = "pl.merito.storchylo.autocare"
         minSdk = 26
         targetSdk = 37
         versionCode = 1

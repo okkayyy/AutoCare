@@ -1,4 +1,4 @@
-package com.autocare.ui.components
+package pl.merito.storchylo.autocare.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -12,7 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.autocare.ui.theme.AutoCareTheme
+import pl.merito.storchylo.autocare.ui.theme.AutoCareTheme
 
 // Karta z zaokrąglonymi rogami, w której umieszczamy dowolną treść.
 @Composable
