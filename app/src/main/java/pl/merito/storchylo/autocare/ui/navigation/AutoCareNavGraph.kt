@@ -9,16 +9,20 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import pl.merito.storchylo.autocare.data.container.AppContainer
 import pl.merito.storchylo.autocare.ui.screens.DashboardScreen
 import pl.merito.storchylo.autocare.ui.screens.MyCarScreen
 import pl.merito.storchylo.autocare.ui.screens.ServiceScreen
+import pl.merito.storchylo.autocare.ui.viewmodel.CarViewModel
+import pl.merito.storchylo.autocare.ui.viewmodel.CarViewModelFactory
 
 @Composable
-fun AutoCareNavGraph() {
+fun AutoCareNavGraph(appContainer: AppContainer) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
@@ -75,7 +79,11 @@ fun AutoCareNavGraph() {
             }
 
             composable(Screen.MyCar.route) {
-                MyCarScreen()
+                val carViewModel: CarViewModel = viewModel(
+                    factory = CarViewModelFactory(appContainer.carDao)
+                )
+
+                MyCarScreen(carViewModel)
             }
 
             composable(Screen.Service.route) {
