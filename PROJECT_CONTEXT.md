@@ -1,12 +1,10 @@
 # AutoCare — kontekst projektu
 
-> Dokument roboczy do kontynuowania pracy nad projektem. Aktualizacja: 20.12.2026.
+> Aktualizacja: 20.12.2026.
 
 ## 1. Cel projektu
 
 AutoCare to indywidualny projekt zaliczeniowy z przedmiotu **Programowanie urządzeń mobilnych**. Jest to natywna aplikacja Android dla właścicieli samochodów, rozwijana w Kotlinie i Jetpack Compose. Docelowo ma pełnić funkcję cyfrowej książki serwisowej oraz pomagać w kontrolowaniu przebiegu, kosztów i terminów eksploatacyjnych.
-
-Praca jest realizowana indywidualnie za zgodą prowadzącego.
 
 ## 2. Repozytorium i środowisko
 
@@ -24,11 +22,9 @@ Praca jest realizowana indywidualnie za zgodą prowadzącego.
 - Minimalny SDK: 26
 - `versionCode`: 1; `versionName`: 1.0
 
-Użytkownik ma wcześniejsze doświadczenie z C++, Pythonem i C#, ale potrzebuje prowadzenia przy Kotlinie, Compose, Room, testach i architekturze Androida. Nie zakładać, że zna samodzielnie wszystkie elementy kodu.
-
 ## 3. Aktualny stan — 20.12.2026
 
-Ostatni etap został zbudowany i uruchomiony na emulatorze. Użytkownik potwierdził działanie formularza i zapis samochodu; na zrzucie widoczny był zapisany Audi A4. Zmiany zostały zatwierdzone i wypchnięte na GitHub.
+Ostatni etap został zbudowany i uruchomiony na emulatorze. Formularz dodawania samochodu działa, a zapisany pojazd Audi A4 był widoczny na liście. Zmiany zostały zatwierdzone i wypchnięte na GitHub.
 
 ### Działające elementy
 
@@ -55,7 +51,7 @@ Ostatni etap został zbudowany i uruchomiony na emulatorze. Użytkownik potwierd
 - Pola `isDeleted` i `deletedAt` są obecne w encji `Car`; soft delete jest przygotowany w DAO i ViewModelu, ale nie ma przycisku/ekranu do jego użycia.
 - Room ma `exportSchema = true`, ale trzeba sprawdzić i skonfigurować generowanie oraz wersjonowanie plików schematu.
 - Testy projektu są na razie głównie szablonami; nie ma potwierdzonego zestawu testów logiki aplikacji.
-- README jest do przygotowania/uzupełnienia.
+- README istnieje w podstawowej wersji; należy je uzupełnić o zrzuty ekranów, graf nawigacji, model danych i finalną instrukcję uruchomienia.
 
 ### Jeszcze niezaimplementowane
 
@@ -115,36 +111,39 @@ Tabela `cars` zawiera:
 
 Każdy wpis zależny od pojazdu powinien mieć klucz obcy do `Car`. Docelowo należy określić politykę usuwania rekordów powiązanych i zachowania historii.
 
-### Architektura
+### Architektura MVC
 
-W projekcie stosowany jest obecnie podział na `data`, `ui` i `viewmodel`, z ręcznym `AppContainer` i fabryką ViewModelu. Wymagania prowadzącego trzeba mapować na faktyczną implementację i potwierdzić niejasne interpretacje. Nie opisywać projektu jako ukończonego MVVM/MVC bez sprawdzenia całego przepływu odpowiedzialności.
+Wymaganą architekturą projektu jest **MVC**.
 
-## 6. Wymagania prowadzącego do realizacji / weryfikacji
+- **Model** — warstwa danych i logiki: `data/`, a docelowo także `domain/` (encje Room, DAO, repozytoria i logika aplikacji).
+- **View** — ekrany i komponenty interfejsu zbudowane w Jetpack Compose (`ui/screens/`, `ui/components/`).
+- **Controller** — `ViewModel`: odbiera zdarzenia z widoku, wywołuje operacje modelu i udostępnia stan obserwowany przez widok.
 
-Z przekazanych wymagań wynikają m.in.:
+To jest przyjęte mapowanie MVC na aplikację Android. Widok nie powinien bezpośrednio wykonywać operacji na bazie danych, a logika dostępu do danych nie powinna znajdować się w ekranach Compose.
 
-- Android, Kotlin/Java, publiczne repozytorium GitHub.
-- Architektura określana w materiałach jako „MVVC” — zapytać, czy chodzi o MVVM.
-- Singleton, Clean Code, No Dead Code, SOLID/DRY/KISS.
+## 6. Wymagania prowadzącego
+
+Projekt ma spełniać następujące wymagania:
+
+- Android Studio, Java/Kotlin, Git i publiczne repozytorium GitHub.
+- Architektura MVC oraz wzorzec Singleton.
+- Clean Code, No Dead Code, SOLID, DRY i KISS.
 - Relacyjna baza danych.
-- OOP, klasy abstrakcyjne, interfejsy i polimorfizm.
-- „Wielodziedziczenie” — wyjaśnić z prowadzącym, czy chodzi o implementację wielu interfejsów w Kotlinie.
-- CRUD, Soft Delete i Hard Delete.
+- OOP: klasy, obiekty, klasy abstrakcyjne, interfejsy i polimorfizm.
+- Wielodziedziczenie — w Kotlinie realizowane przez implementowanie wielu interfejsów przez jedną klasę.
+- Pełny CRUD, Soft Delete i Hard Delete.
 - Mikroserwis REST API.
-- TDD / testy jednostkowe, integracyjne i mutacyjne.
-- Wymagania laboratoriów L1–L7, w tym nawigacja, formularze i walidacja, Room, ViewModel/StateFlow, podział pakietów, README i APK.
+- TDD oraz testy jednostkowe, integracyjne i mutacyjne.
+- Wymagania laboratoriów L1–L7: co najmniej trzy ekrany i nawigacja, argumenty nawigacji, poprawna obsługa Wstecz, `LazyColumn` z kluczami i stanem pustym, formularz z walidacją na żywo, Room z `Flow` i metodami `suspend`, Singleton bazy, ViewModel i `StateFlow`, podział na pakiety danych i UI oraz state hoisting.
+- Wymagania oddania: README, publiczne repozytorium z historią commitów, tag `v1.0`, podpisany APK i prezentacja PDF.
 
-Niejasności do potwierdzenia z prowadzącym:
-1. Czy „MVVC” oznacza MVVM?
-2. Czy REST API może być napisane w Pythonie (np. FastAPI), czy backend musi być w Kotlinie/Javie?
-3. Jak prowadzący rozumie „wielodziedziczenie” w Kotlinie/Javie?
-4. Potwierdzić szczegółowy zakres i kryteria oddania.
+## 7. Plan prac i terminy
 
-## 7. Terminy i plan
+Priorytetem jest zbudowanie **podstawowych, działających funkcji aplikacji przed Termin 0**. Przed tym terminem celem jest stabilne MVP, które można uruchomić i zaprezentować.
 
-Wcześniej zapisane terminy zaliczenia: 07.01.2027, 21.01.2027 i 04.02.2027. Cel i aktualność terminów należy potwierdzić w Moodle / u prowadzącego przed planowaniem końcowego harmonogramu.
+Przed Terminami 1–2 planowane są — zależnie od czasu i wymagań zaliczenia — poprawki, uzupełnienie brakujących elementów oraz ulepszenia aplikacji. Nie zakładamy, że wszystkie funkcje dodatkowe muszą być gotowe przed Termin 0.
 
-### Następny etap po przerwie
+### Następny etap
 
 1. Dokończyć pełny CRUD samochodów: edycja, soft delete i hard delete.
 2. Dodać testy dla walidacji i logiki ViewModel/DAO.
@@ -154,25 +153,13 @@ Wcześniej zapisane terminy zaliczenia: 07.01.2027, 21.01.2027 i 04.02.2027. Cel
 6. Po potwierdzeniu wymagań prowadzącego zaplanować REST API.
 7. Przygotować README, schemat bazy, diagram nawigacji, screeny, APK i prezentację.
 
-## 8. Zasady kontynuowania pracy
-
-- Prowadzić użytkownika małymi, konkretnymi krokami.
-- Podawać kompletne pliki do zastąpienia, z deklaracją pakietu i importami, zamiast niejednoznacznych fragmentów.
-- Nie zgadywać nazw pól, metod DAO ani wersji zależności — sprawdzać aktualne pliki projektu.
-- Po każdym istotnym etapie: kompilacja, uruchomienie na emulatorze, test ręczny i dopiero potem commit/push.
-- Nie commitować kodu, który się nie kompiluje.
-- Ostrzeżenia Gradle odróżniać od błędów kompilacji.
-- Nie rozpoczynać wielu dużych funkcji równolegle; priorytetem jest działające MVP i wymagania zaliczeniowe.
-- Nazwy klas, funkcji i zmiennych po angielsku; komentarze mogą być po polsku.
-- Szczegółowe przygotowanie do obrony i wyjaśnienie architektury przeprowadzić osobno przed prezentacją.
-- Nie ma już zależności od wcześniejszego narzędzia/wykonawcy pracy. Kontynuacja projektu odbywa się w ChatGPT i repozytorium GitHub.
-
-## 9. Punkt kontrolny
+## 8. Punkt kontrolny
 
 Stan na koniec sesji 20.12.2026:
 
 - Formularz dodawania samochodu działa.
-- Użytkownik dodał testowy samochód Audi A4; pojazd był widoczny na ekranie listy.
-- Użytkownik potwierdził `BUILD SUCCESSFUL` na wcześniejszych etapach.
-- Commit `3cc72f6` został wypchnięty na `origin/main`.
-- Praca została wstrzymana celowo — kolejna sesja ma rozpocząć się od audytu bieżącego stanu i pełnego CRUD samochodów.
+- Dodano testowy samochód Audi A4; pojazd był widoczny na ekranie listy.
+- Kompilacja zakończyła się powodzeniem (`BUILD SUCCESSFUL`).
+- Commit `3cc72f6` (`Add car creation form with Room integration`) został wypchnięty na `origin/main`.
+- `README.md` istnieje w podstawowej wersji; `PROJECT_CONTEXT.md` jest dokumentem kontekstowym projektu.
+- Projekt jest gotowy do dalszego rozwoju od pełnego CRUD samochodów.
